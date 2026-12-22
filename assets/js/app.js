@@ -4,21 +4,86 @@ import {
   SUPABASE_PUBLISHABLE_KEY
 } from "./config.js";
 
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const $ = (id) => document.getElementById(id);
+
+const supabaseConfigured =
+  Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) &&
+  !SUPABASE_URL.includes("YOUR-PROJECT") &&
+  !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE");
+
+const supabase = supabaseConfigured
+  ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
 
 console.log("Supabase URL:", SUPABASE_URL);
-console.log(
-  "Publishable Key Loaded:",
-  Boolean(SUPABASE_PUBLISHABLE_KEY)
-);
+console.log("Publishable Key Loaded:", Boolean(SUPABASE_PUBLISHABLE_KEY));
 
-const $ = (id) => document.getElementById(id);
-const supabaseConfigured = !SUPABASE_URL.includes("YOUR-PROJECT") &&
-  !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE");
-const supabase = supabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let currentUser = null;
+let currentSnapshot = null;
+let categoryChart = null;
+let dailyChart = null;
+let realtimeChannel = null;
+
+// Auto logout setelah 10 menit tanpa aktivitas
+const IDLE_TIMEOUT = 10 * 60 * 1000;
+let idleTimer = null;
+let lastActivity = Date.now();
+
+function resetIdleTimer() {
+  if (!currentUser) return;
+
+  lastActivity = Date.now();
+  clearTimeout(idleTimer);
+
+  idleTimer = setTimeout(() => {
+    logoutForInactivity();
+  }, IDLE_TIMEOUT);
+}
+
+async function logoutForInactivity() {
+  if (!currentUser) return;
+
+  // Periksa lagi agar timer yang terlambat tidak logout terlalu cepat
+  const elapsed = Date.now() - lastActivity;
+
+  if (elapsed < IDLE_TIMEOUT) {
+    idleTimer = setTimeout(
+      logoutForInactivity,
+      IDLE_TIMEOUT - elapsed
+    );
+    return;
+  }
+
+  showToast("Sesi berakhir karena tidak ada aktivitas.");
+
+  if (realtimeChannel) {
+    await supabase.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  await supabase.auth.signOut();
+
+  currentUser = null;
+  currentSnapshot = null;
+  clearTimeout(idleTimer);
+  showLogin();
+}
+
+// Deteksi aktivitas pengguna
+["pointerdown", "keydown", "scroll", "touchstart", "mousemove"].forEach(event => {
+  document.addEventListener(event, resetIdleTimer, { passive: true });
+});
+
+// Cek kembali saat pengguna kembali ke tab
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && currentUser) {
+    if (Date.now() - lastActivity >= IDLE_TIMEOUT) {
+      logoutForInactivity();
+    } else {
+      resetIdleTimer();
+    }
+  }
+});
 let currentUser = null;
 let currentSnapshot = null;
 let categoryChart = null;
@@ -158,7 +223,13 @@ function subscribeRealtime() {
 function showDashboard(){$("loginView").classList.add("hidden");$("dashboardView").classList.remove("hidden");}
 function showLogin(){$("dashboardView").classList.add("hidden");$("loginView").classList.remove("hidden");}
 async function startSession(session) {
-  currentUser=session.user;showDashboard();await loadSnapshot();subscribeRealtime();
+  currentUser = session.user;
+  showDashboard();
+
+  resetIdleTimer();
+
+  await loadSnapshot();
+  subscribeRealtime();
 }
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -170,9 +241,19 @@ $("loginForm").addEventListener("submit",async e=>{
   if(error){$("loginError").textContent=error.message;return;}
   try{await startSession(data.session);}catch(err){$("loginError").textContent=err.message;}
 });
-$("logoutButton").addEventListener("click",async()=>{
-  if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
-  await supabase.auth.signOut();currentUser=null;currentSnapshot=null;showLogin();
+$("logoutButton").addEventListener("click", async () => {
+  clearTimeout(idleTimer);
+
+  if (realtimeChannel) {
+    await supabase.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  await supabase.auth.signOut();
+
+  currentUser = null;
+  currentSnapshot = null;
+  showLogin();
 });
 $("refreshButton").addEventListener("click",async()=>{
   try{await loadSnapshot();showToast("Dashboard refreshed.");}catch(e){setConnection(false,"Sync error");showToast(e.message);}
