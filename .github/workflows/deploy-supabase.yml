@@ -32,3 +32,4 @@ jobs:
           supabase functions deploy sheets-sync \
             --project-ref "$SUPABASE_PROJECT_ID" \
             --no-verify-jwt
+            --yes
