@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Private personal finance dashboard">
+  <title>MONO Finance — Personal Budget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <section id="loginView" class="login-wrap">
+      <div class="brand brand-login"><span class="brand-mark">M</span><div><strong>MONO<span>.</span></strong><small>PERSONAL FINANCE</small></div></div>
+      <div class="login-card panel">
+        <div class="eyebrow">PRIVATE FINANCE SPACE</div>
+        <h1>Know your money.<br><span>Own your month.</span></h1>
+        <p class="muted">Masuk untuk melihat kondisi budget dan transaksi pribadimu.</p>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" placeholder="email@example.com" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Password akun" required>
+          <button class="btn btn-primary" type="submit" id="loginButton">Sign in <span>↗</span></button>
+          <p id="loginError" class="error-text" role="alert"></p>
+        </form>
+        <div class="login-foot"><span class="status-dot"></span> Encrypted session · Owner access only</div>
+      </div>
+      <p class="tiny muted center">MONO FINANCE · BUILT FOR BETTER MONEY HABITS</p>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">M</span><div><strong>MONO<span>.</span></strong><small>PERSONAL FINANCE</small></div></div>
+        <div class="top-actions">
+          <div class="connection"><span id="connectionDot" class="status-dot"></span><span id="connectionText">Connecting</span></div>
+          <button id="refreshButton" class="icon-button" aria-label="Refresh data" title="Refresh">↻</button>
+          <button id="logoutButton" class="avatar-button" title="Sign out">↗</button>
+        </div>
+      </header>
+
+      <div class="welcome-row">
+        <div><div class="eyebrow">YOUR FINANCIAL OVERVIEW</div><h1 id="greeting">Good evening.</h1><p class="muted">Satu langkah kecil untuk menjaga keuangan tetap sehat.</p></div>
+        <div class="month-chip" id="monthLabel">—</div>
+      </div>
+
+      <section class="hero-grid">
+        <article class="panel budget-hero">
+          <div class="card-head"><span class="eyebrow">AVAILABLE BUDGET</span><span id="healthPill" class="pill pill-neutral">WAITING</span></div>
+          <div class="money-xl" id="availableBudget">Rp—</div>
+          <div class="budget-caption"><span>Committed spending</span><strong id="usageText">—</strong></div>
+          <div class="progress-track"><div id="budgetProgress" class="progress-fill"></div><div id="warningMarker" class="progress-marker"></div></div>
+          <div class="budget-foot"><span id="spentText">Spent: —</span><span id="budgetText">Budget: —</span></div>
+          <p id="budgetMessage" class="budget-message">Menunggu data spreadsheet…</p>
+        </article>
+        <article class="panel daily-card">
+          <div class="card-head"><span class="eyebrow">SAFE TO SPEND / DAY</span><span class="mini-icon">◷</span></div>
+          <div class="money-lg" id="dailyLimit">Rp—</div>
+          <p class="muted" id="daysLeft">Menghitung sisa hari…</p>
+          <div class="daily-note">Panduan rata-rata berdasarkan sisa budget yang belum dialokasikan.</div>
+        </article>
+      </section>
+
+      <section class="metric-grid">
+        <article class="panel metric-card"><div class="metric-icon icon-green">✓</div><span class="eyebrow">SUDAH DIBELI</span><strong id="actualSpending">Rp—</strong><small>Realisasi pengeluaran</small></article>
+        <article class="panel metric-card"><div class="metric-icon icon-blue">◷</div><span class="eyebrow">MASIH RENCANA</span><strong id="plannedSpending">Rp—</strong><small>Komitmen sebelum membeli</small></article>
+        <article class="panel metric-card"><div class="metric-icon icon-violet">▦</div><span class="eyebrow">TOTAL TRANSAKSI</span><strong id="transactionCount">—</strong><small>Baris transaksi terisi</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel section-card">
+          <div class="section-title"><div><div class="eyebrow">WHERE IT GOES</div><h2>Budget by category</h2></div><span class="subtle-label">This month</span></div>
+          <div class="chart-wrap"><canvas id="categoryChart" aria-label="Pengeluaran per kategori"></canvas></div>
+          <div id="categoryLegend" class="category-list"><div class="skeleton"></div></div>
+        </article>
+        <article class="panel section-card">
+          <div class="section-title"><div><div class="eyebrow">SPENDING PACE</div><h2>Daily spending</h2></div><span class="subtle-label">Actual vs planned</span></div>
+          <div class="chart-wrap chart-wrap-tall"><canvas id="dailyChart" aria-label="Pengeluaran harian"></canvas></div>
+          <p class="chart-footnote">Grafik mengikuti tanggal transaksi pada sheet Catatan.</p>
+        </article>
+      </section>
+
+      <section class="panel section-card transactions-card">
+        <div class="section-title"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent transactions</h2></div><span id="transactionTotal" class="subtle-label">0 items</span></div>
+        <div class="table-scroll"><table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>DATE</th><th>STATUS</th><th class="align-right">TOTAL</th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty-state">Belum ada data.</td></tr></tbody></table></div>
+      </section>
+
+      <footer class="footer"><span>MONO FINANCE <span class="footer-dot">·</span> YOUR MONEY, YOUR CONTROL</span><span id="lastSynced">Last sync —</span></footer>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+  </main>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
