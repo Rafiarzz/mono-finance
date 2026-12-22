@@ -27,9 +27,6 @@ jobs:
         with:
           version: latest
 
+      - 
       - name: Deploy sheets-sync
-        run: |
-          supabase functions deploy sheets-sync \
-            --project-ref "$SUPABASE_PROJECT_ID" \
-            --no-verify-jwt
-            --yes
+        run: supabase functions deploy sheets-sync --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
