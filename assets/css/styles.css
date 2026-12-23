@@ -406,3 +406,97 @@
     padding: 8px 10px;
   }
 }
+
+/* =========================================
+   PAYDAY CYCLE CONTROLS
+========================================= */
+
+.payday-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.payday-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+
+.payday-dialog {
+  width: min(440px, calc(100% - 28px));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0;
+  color: var(--text);
+  background: #171a20;
+  box-shadow: 0 24px 80px rgba(0,0,0,.5);
+}
+
+.payday-dialog::backdrop {
+  background: rgba(0,0,0,.68);
+  backdrop-filter: blur(5px);
+}
+
+.payday-form {
+  display: grid;
+  gap: 13px;
+  padding: 26px;
+}
+
+.payday-form h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.payday-form p {
+  margin: 0 0 4px;
+  line-height: 1.6;
+}
+
+.payday-form label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.payday-form input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #101216;
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.payday-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.payday-actions .btn {
+  flex: 1;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .payday-form {
+    padding: 22px 18px;
+  }
+
+  .payday-actions {
+    flex-direction: column-reverse;
+  }
+
+  .payday-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+}
