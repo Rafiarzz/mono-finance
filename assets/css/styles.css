@@ -1,4 +1,405 @@
- :root{color-scheme:dark;--bg:#101114;--panel:#181a1f;--panel2:#1d2026;--line:#2a2d35;--text:#f4f5f7;--muted:#9298a4;--soft:#c2c7d0;--green:#72d6a0;--yellow:#e8c46b;--red:#f17d82;--blue:#86b9ff;--violet:#b7a0ff;--radius:20px}
-*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0%,#1b2025 0,transparent 30%),radial-gradient(circle at 95% 20%,#1b1b26 0,transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:14px}.ambient{position:fixed;filter:blur(90px);opacity:.12;pointer-events:none;border-radius:50%;z-index:0}.ambient-one{width:240px;height:240px;background:#4d9c76;top:10%;left:-130px}.ambient-two{width:260px;height:260px;background:#6676b7;right:-150px;top:48%}.app-shell{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:28px 28px 48px}.hidden{display:none!important}.panel{background:linear-gradient(145deg,rgba(30,33,40,.96),rgba(23,25,30,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 55px rgba(0,0,0,.16)}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:38px;height:38px;border:1px solid #565d68;border-radius:12px;display:grid;place-items:center;font:700 20px "Space Grotesk";background:#20242b}.brand strong{font:700 19px "Space Grotesk";letter-spacing:.06em}.brand strong span{color:var(--green)}.brand small{display:block;font-size:8px;letter-spacing:.2em;color:var(--muted);margin-top:2px}.login-wrap{min-height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}.brand-login{margin-bottom:2px}.login-card{width:min(100%,420px);padding:34px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted)}h1,h2,p{margin-top:0}.login-card h1,.welcome-row h1{font:600 34px/1.14 "Space Grotesk";letter-spacing:-.04em;margin:13px 0 10px}.login-card h1 span{color:var(--green)}.muted{color:var(--muted);line-height:1.6}.login-card form{display:flex;flex-direction:column;margin-top:25px}.login-card label{font-size:12px;color:var(--soft);margin:0 0 8px}.login-card input{height:46px;border-radius:11px;border:1px solid #353a44;background:#111318;color:var(--text);padding:0 13px;font:inherit;margin-bottom:17px;outline:none}.login-card input:focus{border-color:#7bba9a;box-shadow:0 0 0 3px rgba(114,214,160,.1)}.btn{height:48px;border:0;border-radius:12px;font:700 13px "DM Sans";cursor:pointer}.btn-primary{background:var(--green);color:#102018;margin-top:5px}.btn-primary span{margin-left:8px}.btn:disabled{opacity:.55;cursor:wait}.login-foot{margin-top:23px;padding-top:17px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.status-dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 12px rgba(114,214,160,.5)}.tiny{font-size:9px;letter-spacing:.14em}.center{text-align:center}.error-text{color:var(--red);font-size:12px;min-height:16px;margin:10px 0 0}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:18px}.top-actions{display:flex;align-items:center;gap:15px}.connection{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.connection .status-dot{width:6px;height:6px}.connection.offline .status-dot{background:var(--red);box-shadow:none}.icon-button,.avatar-button{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:#1b1e24;color:var(--soft);font-size:19px;cursor:pointer}.avatar-button{font-size:13px}.welcome-row{display:flex;justify-content:space-between;align-items:flex-end;margin:34px 0 22px}.welcome-row h1{font-size:30px;margin:7px 0}.welcome-row p{margin:0;font-size:12px}.month-chip{border:1px solid var(--line);background:#1a1d23;color:var(--soft);padding:9px 13px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:.1em}.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.budget-hero,.daily-card{padding:24px}.card-head{display:flex;align-items:center;justify-content:space-between}.pill{border-radius:100px;padding:6px 10px;font-size:9px;font-weight:700;letter-spacing:.08em}.pill-good{background:rgba(114,214,160,.12);color:var(--green)}.pill-warn{background:rgba(232,196,107,.12);color:var(--yellow)}.pill-bad{background:rgba(241,125,130,.12);color:var(--red)}.pill-neutral{background:#2a2e36;color:var(--muted)}.money-xl,.money-lg{font:600 clamp(30px,4.6vw,48px)/1.1 "Space Grotesk";letter-spacing:-.05em;margin:23px 0 22px;overflow-wrap:anywhere}.money-lg{font-size:clamp(27px,3vw,36px);margin:25px 0 9px}.budget-caption,.budget-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.budget-caption strong{color:var(--soft);font-size:12px}.progress-track{height:9px;border-radius:20px;background:#30343d;margin:11px 0 9px;position:relative;overflow:visible}.progress-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .35s ease}.progress-fill.warn{background:var(--yellow)}.progress-fill.bad{background:var(--red)}.progress-marker{position:absolute;top:-3px;left:80%;height:15px;width:1px;background:#fff8;z-index:1}.budget-foot{font-size:10px}.budget-message{margin:19px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);line-height:1.55}.mini-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#282c34;color:var(--blue);font-size:18px}.daily-card{display:flex;flex-direction:column}.daily-card .muted{font-size:11px;margin:0}.daily-note{margin-top:auto;padding-top:23px;color:var(--muted);font-size:10px;line-height:1.5}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.metric-card{padding:18px 20px;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}.metric-icon{grid-row:span 2;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700}.icon-green{background:rgba(114,214,160,.12);color:var(--green)}.icon-blue{background:rgba(134,185,255,.12);color:var(--blue)}.icon-violet{background:rgba(183,160,255,.12);color:var(--violet)}.metric-card strong{font:600 19px "Space Grotesk";margin-top:5px;overflow-wrap:anywhere}.metric-card small{color:var(--muted);font-size:10px;margin-top:4px}.content-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:14px}.section-card{padding:22px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.section-title h2{font:600 18px "Space Grotesk";margin:5px 0 0;letter-spacing:-.02em}.subtle-label{color:var(--muted);font-size:10px}.chart-wrap{height:190px;position:relative}.chart-wrap-tall{height:190px}.category-list{display:grid;gap:11px;margin-top:14px}.category-row{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:9px;font-size:11px}.category-swatch{width:8px;height:8px;border-radius:3px}.category-name{color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.category-value{color:var(--muted);font-variant-numeric:tabular-nums}.chart-footnote{font-size:10px;color:var(--muted);margin:8px 0 0}.transactions-card{margin-top:14px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;color:#777f8c;font-size:9px;letter-spacing:.13em;font-weight:700;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.055);font-size:11px;color:var(--soft)}td:first-child{font-weight:600;color:var(--text)}.align-right{text-align:right}.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}.status-tag{display:inline-block;padding:5px 8px;border-radius:7px;font-size:9px;background:#292e37;color:var(--soft);white-space:nowrap}.status-tag.actual{background:rgba(114,214,160,.1);color:var(--green)}.status-tag.planned{background:rgba(232,196,107,.1);color:var(--yellow)}.empty-state{text-align:center;color:var(--muted);padding:28px}.footer{display:flex;justify-content:space-between;color:#69717d;font-size:9px;letter-spacing:.1em;padding:19px 3px}.footer-dot{color:var(--green);padding:0 4px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e6f8ed;color:#143322;padding:11px 16px;border-radius:10px;font-size:12px;box-shadow:0 10px 30px #0005;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.skeleton{height:12px;border-radius:8px;background:linear-gradient(90deg,#292d35,#363b45,#292d35);background-size:200% 100%;animation:shine 1.4s infinite}@keyframes shine{to{background-position:-200% 0}}
-@media(max-width:760px){.app-shell{padding:18px 15px 30px}.topbar{height:50px}.welcome-row{margin:27px 0 17px;align-items:flex-start;gap:10px}.welcome-row h1{font-size:25px}.welcome-row p{font-size:11px;max-width:260px}.month-chip{font-size:9px;padding:8px}.hero-grid{grid-template-columns:1fr;gap:10px}.budget-hero,.daily-card{padding:19px}.money-xl{font-size:39px;margin:19px 0}.daily-card{min-height:160px}.money-lg{font-size:31px;margin:18px 0 5px}.daily-note{padding-top:12px}.metric-grid{gap:9px;margin-top:10px}.metric-card{padding:14px 11px;grid-template-columns:27px 1fr;column-gap:7px}.metric-icon{width:26px;height:26px;font-size:11px}.metric-card .eyebrow{font-size:8px;letter-spacing:.08em}.metric-card strong{font-size:14px}.metric-card small{font-size:9px;line-height:1.4}.content-grid{grid-template-columns:1fr;gap:10px;margin-top:10px}.section-card{padding:18px}.chart-wrap{height:180px}.chart-wrap-tall{height:180px}.transactions-card{margin-top:10px}.footer{font-size:8px;gap:12px;line-height:1.5}.connection{font-size:0}.connection .status-dot{width:8px;height:8px}.login-card{padding:26px 22px}.login-card h1{font-size:30px}}
-@media(max-width:380px){.metric-card{grid-template-columns:1fr}.metric-icon{display:none}.metric-card .eyebrow{font-size:7px}.metric-card strong{font-size:13px}.month-chip{font-size:8px}}
+
+/* =========================================
+   MONO FINANCE — MOBILE RESPONSIVE UPGRADE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  /* Global */
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 16px 36px;
+  }
+
+  /* Header */
+  .topbar {
+    height: auto;
+    min-height: 58px;
+    padding-bottom: 14px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand strong {
+    font-size: 21px;
+  }
+
+  .top-actions {
+    gap: 10px;
+  }
+
+  .icon-button,
+  .avatar-button {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+
+  /* Welcome */
+  .welcome-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 28px 0 20px;
+  }
+
+  .welcome-row h1 {
+    font-size: 30px;
+  }
+
+  .welcome-row p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .month-chip {
+    font-size: 12px;
+    padding: 9px 13px;
+  }
+
+  /* Main budget cards */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .budget-hero,
+  .daily-card {
+    padding: 22px 20px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    line-height: 1.5;
+  }
+
+  .money-xl {
+    font-size: clamp(32px, 9vw, 43px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    margin: 22px 0;
+  }
+
+  .money-lg {
+    font-size: 34px;
+    overflow-wrap: anywhere;
+    margin: 20px 0 10px;
+  }
+
+  .budget-caption,
+  .budget-foot {
+    font-size: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .budget-message {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .daily-card .muted {
+    font-size: 14px;
+  }
+
+  .daily-note {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Statistics — one large card per row */
+  .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .metric-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 19px;
+    min-width: 0;
+  }
+
+  .metric-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .metric-card .eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+
+  .metric-card strong {
+    font-size: 23px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .metric-card small {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Content and charts */
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .section-card {
+    padding: 20px 17px;
+    min-width: 0;
+  }
+
+  .section-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .section-title h2 {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .subtle-label {
+    font-size: 11px;
+    text-align: right;
+  }
+
+  .chart-wrap,
+  .chart-wrap-tall {
+    height: 220px;
+    max-width: 100%;
+  }
+
+  .category-list {
+    gap: 14px;
+  }
+
+  .category-row {
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .category-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: unset;
+    line-height: 1.5;
+  }
+
+  .category-value {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .chart-footnote {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Transaction table becomes mobile cards */
+  .transactions-card {
+    margin-top: 14px;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    width: 100%;
+  }
+
+  .table-scroll table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    table-layout: fixed;
+  }
+
+  .table-scroll thead {
+    display: none;
+  }
+
+  .table-scroll tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table-scroll tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: 100%;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.025);
+  }
+
+  .table-scroll tbody td {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 10px 5px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .table-scroll tbody td::before {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+
+  .table-scroll tbody td:nth-child(1) {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .table-scroll tbody td:nth-child(1)::before {
+    content: "ITEM";
+  }
+
+  .table-scroll tbody td:nth-child(2)::before {
+    content: "CATEGORY";
+  }
+
+  .table-scroll tbody td:nth-child(3)::before {
+    content: "DATE";
+  }
+
+  .table-scroll tbody td:nth-child(4)::before {
+    content: "STATUS";
+  }
+
+  .table-scroll tbody td:nth-child(5) {
+    text-align: left;
+    grid-column: 1 / -1;
+    border-bottom: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .table-scroll tbody td:nth-child(5)::before {
+    content: "TOTAL";
+  }
+
+  .table-scroll tbody td[colspan] {
+    grid-column: 1 / -1;
+    display: block;
+    text-align: center;
+  }
+
+  .table-scroll tbody td[colspan]::before {
+    content: none;
+  }
+
+  .status-tag {
+    width: fit-content;
+    font-size: 11px;
+  }
+
+  /* Footer */
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 10px;
+    line-height: 1.6;
+    padding: 22px 3px;
+  }
+
+  /* Login */
+  .login-wrap {
+    min-height: calc(100vh - 54px);
+    gap: 22px;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 28px 23px;
+  }
+
+  .login-card h1 {
+    font-size: 32px;
+  }
+
+  .login-card label {
+    font-size: 14px;
+  }
+
+  .login-card input {
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 52px;
+    font-size: 15px;
+  }
+
+  .login-foot {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .tiny {
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.6;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  .app-shell {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .section-card {
+    padding: 17px 13px;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .money-xl {
+    font-size: 32px;
+  }
+
+  .table-scroll tbody tr {
+    padding: 8px 10px;
+  }
+}
