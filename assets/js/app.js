@@ -211,7 +211,7 @@ function renderDaily(d) {
   });
 }
 function renderTransactions(transactions) {
-  const sorted=[...transactions].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")) || Number(b.row_number||0)-Number(a.row_number||0)).slice(0,8);
+  const sorted=[...transactions].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")) || Number(b.row_number||0)-Number(a.row_number||0)).slice(0,10);
   $("transactionRows").innerHTML=sorted.length?sorted.map(t=>{
     const isActual=String(t.status||"").toLowerCase()==="sudah dibeli";
     return `<tr><td>${esc(t.item||"Tanpa nama")}</td><td>${esc(t.category||"—")}</td><td>${dateLabel(t.date)}</td><td><span class="status-tag ${isActual?"actual":"planned"}">${esc(t.status||"Belum diisi")}</span></td><td class="amount">${money(t.total)}</td></tr>`;
