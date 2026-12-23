@@ -59,10 +59,21 @@
           <p id="budgetMessage" class="budget-message">Menunggu data spreadsheet…</p>
         </article>
         <article class="panel daily-card">
-          <div class="card-head"><span class="eyebrow">SAFE TO SPEND / DAY</span><span class="mini-icon">◷</span></div>
+          <div class="card-head">
+            <span class="eyebrow">SAFE TO SPEND / DAY</span>
+            <span class="mini-icon">◷</span>
+          </div>
           <div class="money-lg" id="dailyLimit">Rp—</div>
           <p class="muted" id="daysLeft">Menghitung sisa hari…</p>
-          <div class="daily-note">Panduan rata-rata berdasarkan sisa budget yang belum dialokasikan.</div>
+          <div class="daily-note">
+            Panduan rata-rata berdasarkan sisa budget sampai estimasi gajian berikutnya.
+          </div>
+          <button id="paydayButton" class="btn btn-primary payday-button" type="button">
+            ＋ Mulai Siklus Gaji
+          </button>
+          <p id="paydayCycleMeta" class="payday-meta">
+            Default payday setiap tanggal 25 · siklus dimulai saat gaji dikonfirmasi.
+          </p>
         </article>
       </section>
 
@@ -89,6 +100,29 @@
         <div class="section-title"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent transactions</h2></div><span id="transactionTotal" class="subtle-label">0 items</span></div>
         <div class="table-scroll"><table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>DATE</th><th>STATUS</th><th class="align-right">TOTAL</th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty-state">Belum ada data.</td></tr></tbody></table></div>
       </section>
+
+      <dialog id="paydayDialog" class="payday-dialog">
+        <form id="paydayForm" class="payday-form">
+          <div class="eyebrow">PAYDAY CONFIRMATION</div>
+          <h2>Gaji sudah masuk?</h2>
+          <p class="muted">
+            Masukkan tanggal aktual saat gaji benar-benar diterima.
+            Siklus baru akan dimulai dari tanggal ini.
+          </p>
+      
+          <label for="actualPaydayDate">Tanggal gaji masuk</label>
+          <input id="actualPaydayDate" type="date" required>
+      
+          <div class="payday-actions">
+            <button id="cancelPaydayButton" class="btn btn-secondary" type="button">
+              Batal
+            </button>
+            <button id="confirmPaydayButton" class="btn btn-primary" type="submit">
+              Konfirmasi Gaji Masuk
+            </button>
+          </div>
+        </form>
+      </dialog>
 
       <footer class="footer"><span>MONO FINANCE <span class="footer-dot">·</span> YOUR MONEY, YOUR CONTROL</span><span id="lastSynced">Last sync —</span></footer>
       <div id="toast" class="toast" role="status"></div>
