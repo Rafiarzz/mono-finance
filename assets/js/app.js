@@ -84,11 +84,6 @@ document.addEventListener("visibilitychange", () => {
     }
   }
 });
-let currentUser = null;
-let currentSnapshot = null;
-let categoryChart = null;
-let dailyChart = null;
-let realtimeChannel = null;
 
 const money = (value) => new Intl.NumberFormat("id-ID", {
   style: "currency", currency: "IDR", maximumFractionDigits: 0
