@@ -161,8 +161,13 @@ function render(snapshot) {
   $("daysLeft").textContent = currentPaydayCycle
     ? (d.daysLeft > 0 ? `${d.daysLeft} hari sampai estimasi gajian berikutnya (${dateLabel(currentPaydayCycle.expected_next_payday)})` : "Estimasi payday sudah tiba. Catat gaji saat benar-benar masuk.")
     : "Belum ada siklus gajian aktif.";
-  $("actualSpending").textContent = money(d.actual);
-  $("plannedSpending").textContent = money(d.planned);
+ $("actualSpending").textContent = money(d.actual);
+ $("plannedSpending").textContent = money(d.planned);
+ // Saldo aktual dari Catatan!K5 melalui finance_snapshots
+ $("actualBalance").textContent =
+   snapshot.actual_balance == null
+     ? "Belum tersinkron"
+     : money(snapshot.actual_balance);
   $("transactionCount").textContent = number(d.transactions.length);
   $("transactionTotal").textContent = `${d.transactions.length} items`;
   $("paydayButton").textContent = currentPaydayCycle ? "＋ Gaji Masuk" : "＋ Mulai Siklus Gaji";
