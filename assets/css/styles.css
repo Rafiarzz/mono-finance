@@ -500,3 +500,76 @@
     min-height: 48px;
   }
 }
+
+/* ACTUAL BALANCE - FULL WIDTH */
+.actual-balance-section {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.actual-balance-card {
+  width: 100%;
+  min-height: 150px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.actual-balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.actual-balance-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.actual-balance-heading p {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.actual-balance-info > strong {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+}
+
+.actual-balance-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #70d9a5;
+  box-shadow: 0 0 10px rgba(112, 217, 165, 0.45);
+}
+
+@media (max-width: 600px) {
+  .actual-balance-card {
+    min-height: 130px;
+    padding: 22px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actual-balance-info > strong {
+    font-size: 34px;
+  }
+}
